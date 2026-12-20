@@ -23,14 +23,10 @@
 }
 
 .brand-mark {
-  align-items: center;
-  background: var(--accent);
-  border-radius: 8px;
-  color: var(--accent-ink);
-  display: inline-flex;
-  font-weight: 750;
+  display: block;
+  flex: 0 0 34px;
   height: 34px;
-  justify-content: center;
+  object-fit: contain;
   width: 34px;
 }
 
@@ -581,25 +577,24 @@
   position: relative;
 }
 
-.room-card-art::after {
-  border: 1px solid #35443c;
-  border-radius: 50%;
-  content: '';
-  height: 82px;
-  position: absolute;
-  right: 20px;
-  top: 24px;
-  width: 82px;
-}
-
 .room-art-trip {
   background: #1a201d;
   color: #9fb5a8;
 }
 
-.room-art-event {
-  background: #201f19;
+.room-art-dinner {
+  background: #1c1914;
   color: var(--warning);
+}
+
+.room-art-home {
+  background: #1b201d;
+  color: var(--text);
+}
+
+.room-art-event {
+  background: #201817;
+  color: var(--danger);
 }
 
 .room-art-other {
@@ -607,13 +602,10 @@
   color: var(--muted);
 }
 
-.room-card-dot {
-  background: #29312c;
-  border-radius: 50%;
-  height: 52px;
-  margin-right: 22px;
-  margin-top: 16px;
-  width: 52px;
+.room-card-avatar {
+  position: absolute;
+  right: 18px;
+  top: 15px;
 }
 
 .room-card-content {

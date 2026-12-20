@@ -15,7 +15,7 @@ const createGroupSchema = z.object({
   ...emptyRequest,
   body: z.object({
     name: z.string().trim().min(1).max(100),
-    category: z.enum(['Home', 'Trip', 'Event', 'Other']).optional(),
+    category: z.enum(['Home', 'Trip', 'Dinner', 'Event', 'Other']).optional(),
   }),
 });
 const groupIdSchema = z.object({

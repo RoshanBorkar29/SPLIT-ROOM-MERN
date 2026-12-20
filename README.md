@@ -1,42 +1,87 @@
-# Split-Room
+# SplitRoom
 
-Split-Room is a shared-expense app organized around rooms for homes, trips, and
-events. Members can track what was paid, split costs, see simplified balances,
-and record payments between one another.
+SplitRoom is a shared-expense application for friends, roommates, and travel
+groups. Create a room, record shared expenses, see who owes whom, and track
+settlements in one place.
 
-## Project status
+**Public repository:** [RoshanBorkar29/SPLIT-ROOM-MERN](https://github.com/RoshanBorkar29/SPLIT-ROOM-MERN)
 
-The Express backend now provides JWT authentication, groups and invite-code
-joining, member management, integer-paise expense CRUD, group balances, and
-settlement history and recording. The React frontend uses these APIs for
-authentication, rooms, expenses, balances, and settlements. The JWT is kept
-in browser storage; app records are stored in MongoDB rather than browser mock
-stores.
+## Features
 
-## Technology
+- Register and log in with JWT-based authentication.
+- Create rooms, invite people with a join code, or add registered members by
+  email.
+- Record, edit, and delete expenses in a room.
+- Split expenses equally or enter exact member shares.
+- Calculate member balances and simplify transfers into a minimal settle-up
+  list.
+- Record partial or full payments and review settlement history.
+- Store monetary values as integer paise in the API and database to avoid
+  floating-point rounding errors.
+- Use a responsive dark interface with category avatars for Trip, Dinner,
+  Home, and Event.
 
-- **Client:** React 19, Vite, React Router, Axios, and Oxlint
-- **Server:** Node.js, Express 5, Mongoose, and MongoDB
-- **Server auth and validation:** bcryptjs, jsonwebtoken, and Zod
-- **Server test tools:** Jest, Supertest, and mongodb-memory-server
+## Technologies
 
-## Run locally
+- **Frontend:** React 19, Vite, React Router, Axios, and Oxlint
+- **Backend:** Node.js, Express 5, Mongoose, and MongoDB
+- **Authentication and validation:** bcryptjs, jsonwebtoken, and Zod
+- **Backend tests:** Jest, Supertest, and mongodb-memory-server
 
-Install dependencies in each app directory:
+## Application architecture
+
+```text
+Browser
+  React pages and auth context
+        │ Axios requests with JWT
+        ▼
+  Express REST API
+    ├── Auth routes and JWT middleware
+    ├── Group, expense, balance, and settlement routes
+    ├── Zod request validation
+    └── Mongoose models and balance service
+        │
+        ▼
+      MongoDB
+```
+
+The frontend separates API calls into `client/src/api/`. Express routes are
+under `server/src/routes/`; authentication and request validation middleware
+are in `server/src/middleware/`. The backend stores expense and settlement
+amounts as integer paise. The browser converts between paise and formatted
+rupee amounts at the API/rendering boundary.
+
+## Prerequisites
+
+- Node.js and npm
+- A MongoDB instance, either local or hosted
+
+## Setup and installation
+
+### 1. Configure and start the backend
 
 ```powershell
 cd server
 npm install
+Copy-Item .env.example .env
 ```
 
-Copy `server/.env.example` to `server/.env`, make sure MongoDB is running, and
-then start the server:
+Edit `server/.env` and set `MONGO_URI` to your MongoDB connection string.
+Replace the example `JWT_SECRET` with a long, unique secret. Keep `.env`
+private and never commit real credentials.
+
+Start the API:
 
 ```powershell
 npm run dev
 ```
 
-In a second terminal, install and start the frontend:
+The backend runs on port `5000` by default. Its CORS origin defaults to
+`http://localhost:5173`.
+
+### 2. Configure and start the frontend
+
+In another terminal:
 
 ```powershell
 cd client
@@ -46,72 +91,23 @@ npm run dev
 ```
 
 The client uses `VITE_API_BASE_URL` from `client/.env`, defaulting to
-`http://localhost:5000/api`. The server's `CLIENT_URL` must match the Vite
-origin when it differs from `http://localhost:5173`.
+`http://localhost:5000/api`. If you run the API or Vite on a different origin,
+update `VITE_API_BASE_URL` and the backend's `CLIENT_URL` to match.
 
-Open the Vite URL printed in the terminal (normally `http://localhost:5173`).
-The frontend can also be linted and built with:
+Open the Vite URL printed in the terminal, normally
+`http://localhost:5173`. Register an account to begin creating or joining
+rooms.
+
+## Running checks
+
+Run backend tests, which use an isolated in-memory MongoDB instance:
 
 ```powershell
-npm run lint
-npm run build
+cd server
+npm test
 ```
 
-The server reads `PORT`, `MONGO_URI`, `CLIENT_URL`, `JWT_SECRET`, and
-`JWT_EXPIRES_IN` from `server/.env`. Use a long, unique secret for
-`JWT_SECRET`; never commit real environment files or credentials.
-
-## Backend API
-
-All API routes return JSON. Protected routes require
-`Authorization: Bearer <token>`. Request validation errors return HTTP 400
-with a `message` and an `errors` array. API errors use a JSON `message`.
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/health` | Server and MongoDB connection status |
-| `POST` | `/api/auth/register` | Register with `{ name, email, password }`; returns `{ token, user }` |
-| `POST` | `/api/auth/login` | Sign in with `{ email, password }`; returns `{ token, user }` |
-| `GET` | `/api/auth/me` | Return the authenticated user |
-| `GET` | `/api/groups` | List groups the user belongs to |
-| `POST` | `/api/groups` | Create a group with `{ name, category? }`; response includes its invite code |
-| `GET` | `/api/groups/:groupId` | Get a group and its members |
-| `POST` | `/api/groups/join` | Join with `{ inviteCode }` |
-| `POST` | `/api/groups/:groupId/members` | Add a registered user with `{ email }` |
-| `GET` | `/api/groups/:groupId/expenses` | List expenses, newest first |
-| `POST` | `/api/groups/:groupId/expenses` | Create an equal or exact split expense |
-| `PATCH` | `/api/groups/:groupId/expenses/:expenseId` | Replace expense details and splits |
-| `DELETE` | `/api/groups/:groupId/expenses/:expenseId` | Delete an expense |
-| `GET` | `/api/groups/:groupId/balances` | Return member net balances and simplified transfers |
-| `GET` | `/api/groups/:groupId/settlements` | List settlement history |
-| `POST` | `/api/groups/:groupId/settlements` | Record a payment against an outstanding transfer |
-
-Expense amounts and splits use integer paise. Equal-split requests provide
-`description`, `amountPaise`, `paidBy`, and `splitType: "equal"`; the backend
-distributes any remainder paise deterministically. Exact-split requests use
-`splitType: "exact"` and add a `splits` array of
-`{ memberId, amountPaise }` entries whose amounts must sum to the total.
-
-Settlement requests use
-`{ fromMemberId, toMemberId, amountPaise }`. The authenticated user must be
-the payer, both people must belong to the group, and the payment cannot exceed
-their current simplified debt.
-
-## Use the application
-
-1. Register an account or log in from `/login` and `/register`.
-2. Create a room or join a group with the invite code shared by a member.
-3. Add registered members by email from the room workspace.
-4. Create, edit, and delete expenses with equal or exact splits. Amounts are
-   sent to the server as integer paise.
-5. Review server-calculated balances and record a payment when you are the
-   member who owes it.
-
-The client clears old demo-only localStorage entries when it starts. Only the
-JWT token is retained by the frontend; groups and ledger records are fetched
-from the backend.
-
-## Useful checks
+Lint and build the frontend:
 
 ```powershell
 cd client
@@ -119,5 +115,47 @@ npm run lint
 npm run build
 ```
 
-The server package defines `npm test` for model and API coverage. The API tests
-use mongodb-memory-server and do not use the configured application database.
+## Screenshots and Demo
+
+## AI Development Experience — Code0
+
+Code0 was used as an AI development assistant to explore the project, plan
+features, implement code in small steps, explain implementation choices, and
+help diagnose issues. Changes were guided and reviewed during development;
+the application and its tests were run to check the resulting work.
+
+Examples of development tasks completed with Code0:
+
+1. Built and refined the React login, room dashboard, and room expense
+   workspace.
+2. Created the dark visual theme and category avatar icons.
+3. Implemented the Express authentication, room, expense, balance, and
+   settlement APIs with integer-paise handling.
+4. Diagnosed and fixed the Jest/MongoDB driver handshake issue so the backend
+   API tests could connect to mongodb-memory-server.
+5. Connected the frontend screens to the backend APIs and removed the browser
+   mock-data services.
+
+## Backend API overview
+
+Protected endpoints require an
+`Authorization: Bearer <token>` header.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/health` | Check server and MongoDB connection status |
+| `POST` | `/api/auth/register` | Register and receive a JWT |
+| `POST` | `/api/auth/login` | Sign in and receive a JWT |
+| `GET` | `/api/auth/me` | Get the authenticated user |
+| `GET` | `/api/groups` | List the user's groups |
+| `POST` | `/api/groups` | Create a group and invite code |
+| `POST` | `/api/groups/join` | Join a group with an invite code |
+| `GET` | `/api/groups/:groupId` | Get group details and members |
+| `POST` | `/api/groups/:groupId/members` | Add a registered member by email |
+| `GET` | `/api/groups/:groupId/expenses` | List group expenses |
+| `POST` | `/api/groups/:groupId/expenses` | Add an expense |
+| `PATCH` | `/api/groups/:groupId/expenses/:expenseId` | Edit an expense |
+| `DELETE` | `/api/groups/:groupId/expenses/:expenseId` | Delete an expense |
+| `GET` | `/api/groups/:groupId/balances` | Get balances and simplified transfers |
+| `GET` | `/api/groups/:groupId/settlements` | List settlement history |
+| `POST` | `/api/groups/:groupId/settlements` | Record a settle-up payment |

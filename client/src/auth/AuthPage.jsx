@@ -45,9 +45,9 @@ export function AuthPage({ mode }) {
   return (
     <main className="auth-page">
       <section className="auth-intro">
-        <Link className="brand" to="/" aria-label="Split-Room home">
-          <span className="brand-mark" aria-hidden="true">S</span>
-          <span>split-room</span>
+        <Link className="brand" to="/" aria-label="SplitRoom home">
+          <img className="brand-mark" src="/splitroom-mark.png" alt="" />
+          <span>SplitRoom</span>
         </Link>
         <span className="eyebrow">GOOD PLANS, SHARED FAIRLY</span>
         <h1>Less settling. More living.</h1>

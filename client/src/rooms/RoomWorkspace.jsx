@@ -246,6 +246,7 @@ function SettlementForm({ debt, onCancel, onSave, saving }) {
 }
 
 function BalanceSummary({
+  room,
   balances,
   transfers,
   settlements,
@@ -550,6 +551,7 @@ function RoomWorkspaceContent({ roomId }) {
           setNotice('')
           setSelectedDebt(debt)
         }}
+        room={room}
         settlements={settlements}
         transfers={transfers}
       />

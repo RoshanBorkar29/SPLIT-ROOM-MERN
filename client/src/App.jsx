@@ -18,9 +18,9 @@ function AppLayout() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <Link className="brand" to="/rooms" aria-label="Split-Room home">
-          <span className="brand-mark" aria-hidden="true">S</span>
-          <span>split-room</span>
+        <Link className="brand" to="/rooms" aria-label="SplitRoom home">
+          <img className="brand-mark" src="/splitroom-mark.png" alt="" />
+          <span>SplitRoom</span>
         </Link>
         <div className="account-menu">
           <span className="account-name">{user.name}</span>

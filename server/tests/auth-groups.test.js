@@ -152,6 +152,13 @@ describe('auth and groups API', () => {
       .set({ Authorization: `Bearer ${joiner.token}` })
       .send({ inviteCode: created.body.group.inviteCode });
     expect(duplicateJoin.status).toBe(409);
+
+    const dinnerGroup = await request(app)
+      .post('/api/groups')
+      .set(ownerHeaders)
+      .send({ name: 'Dinner club', category: 'Dinner' });
+    expect(dinnerGroup.status).toBe(201);
+    expect(dinnerGroup.body.group.category).toBe('Dinner');
   });
 
   test('rejects invalid group identifiers', async () => {

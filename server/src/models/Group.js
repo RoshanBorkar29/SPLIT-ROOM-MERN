@@ -12,7 +12,7 @@ const groupSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['Home', 'Trip', 'Event', 'Other'],
+      enum: ['Home', 'Trip', 'Dinner', 'Event', 'Other'],
       default: 'Other',
     },
     inviteCode: {

@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { getApiErrorMessage } from '../api/client.js'
 import { createGroup, joinGroup, listGroups } from '../api/groups.js'
 import { useAuth } from '../auth/useAuth.js'
+import { CategoryAvatar } from '../components/CategoryAvatar.jsx'
 
-const categories = ['Home', 'Trip', 'Event', 'Other']
+const categories = ['Trip', 'Dinner', 'Home', 'Event']
 
 function initials(name) {
   return name
@@ -168,7 +169,9 @@ export function RoomsPage() {
               <article className="room-card" key={room.id}>
                 <div className={`room-card-art room-art-${room.category.toLowerCase()}`}>
                   <span>{room.category}</span>
-                  <span className="room-card-dot" aria-hidden="true" />
+                  <span className="room-card-avatar">
+                    <CategoryAvatar category={room.category} size={64} />
+                  </span>
                 </div>
                 <div className="room-card-content">
                   <div className="room-title-row">
