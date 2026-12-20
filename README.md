@@ -116,6 +116,12 @@ npm run build
 ```
 
 ## Screenshots and Demo
+Login page--><img width="1913" height="922" alt="Screenshot 2026-12-20 120939" src="https://github.com/user-attachments/assets/e9fa15f4-c287-41d4-9d31-6ff13da62a78" />
+Home page--><img width="1917" height="921" alt="Screenshot 2026-12-20 121005" src="https://github.com/user-attachments/assets/bebc56fc-993e-48e0-b66d-29f699e78e8c" />
+Expense Group--><img width="1833" height="892" alt="Screenshot 2026-12-20 121122" src="https://github.com/user-attachments/assets/50e4822b-2393-45ba-a7e5-22209195de86" />
+Expense Group--><img width="1261" height="858" alt="Screenshot 2026-12-20 121138" src="https://github.com/user-attachments/assets/20ebcb56-2cfa-4915-912f-20a5c6b55ff9" />
+
+
 
 ## AI Development Experience — Code0
 
